@@ -1,0 +1,97 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║          INDIA GEOGRAPHY EXPLORER - QUICK START               ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📦 STEP 1: Install Dependencies
+───────────────────────────────────────────────────────────────
+Run in terminal:
+
+    pnpm install
+
+Or:
+
+    npm install
+
+⏱️  Takes ~2-3 minutes
+✅ Installs all required packages
+
+
+🚀 STEP 2: Start Development Server
+───────────────────────────────────────────────────────────────
+Run:
+
+    pnpm dev
+
+Or:
+
+    npm run dev
+
+✅ Server starts on http://localhost:3000
+
+
+🌐 STEP 3: Open in Browser
+───────────────────────────────────────────────────────────────
+Open: http://localhost:3000
+
+You should see:
+✅ Interactive map on left
+✅ Information panel on right
+✅ Navigation controls at bottom
+
+
+🎯 WHAT YOU'LL SEE
+───────────────────────────────────────────────────────────────
+✓ 8 Interactive Topics about India's geography
+✓ Animated maps showing locations, boundaries, islands
+✓ Key facts and quiz questions
+✓ Auto-play mode for guided learning
+✓ Dark theme for comfortable viewing
+
+
+🗺️  FEATURES
+───────────────────────────────────────────────────────────────
+• India's Location & Extent
+• Tropic of Cancer visualization
+• Neighboring Countries with borders
+• Island Groups (Andaman & Nicobar, Lakshadweep)
+• Standard Meridian & Time Zones
+• Strategic importance
+• Interactive quizzes
+
+
+🎮 CONTROLS
+───────────────────────────────────────────────────────────────
+← →     Navigate between topics
+▶️ ⏸️    Auto-play mode (8 sec per topic)
+🏷️      Filter by category
+🗺️      Click markers/lines for info
+🔍      Zoom and pan the map
+
+
+📚 BASED ON
+───────────────────────────────────────────────────────────────
+NCERT Geography
+Chapter 1: India - Size and Location
+
+
+💡 TIP
+───────────────────────────────────────────────────────────────
+Start with "India's Location in the World" topic for overview,
+then explore other topics to learn about specific aspects!
+
+
+🎓 PERFECT FOR
+───────────────────────────────────────────────────────────────
+✓ Class 9 students
+✓ Geography enthusiasts
+✓ Exam preparation
+✓ Visual learners
+✓ Interactive classroom teaching
+
+
+═══════════════════════════════════════════════════════════════
+Need help? Check README.md or SETUP_GUIDE.md
+═══════════════════════════════════════════════════════════════
+
