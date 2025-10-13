@@ -8,10 +8,12 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { indiaGeographyTopics } from "@/data/india-geography-topics"
-import { indiaPhysicalFeatures } from "@/data/india-physical-features"
-import { ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX, BookOpen, MapPin, Clock } from "lucide-react"
+import { ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX, BookOpen, MapPin, Clock, Home } from "lucide-react"
 import { useSpeechSynthesis } from "@/hooks/use-speech-synthesis"
-import { ChapterSelector } from "@/components/chapter-selector"
+
+interface EnhancedIndiaExplorerProps {
+  onBackToChapters?: () => void
+}
 
 // Dynamically import map to avoid SSR issues
 const InteractiveIndiaMap = dynamic(() => import("@/components/enhanced-india-map"), {
@@ -26,29 +28,15 @@ const InteractiveIndiaMap = dynamic(() => import("@/components/enhanced-india-ma
   ),
 })
 
-export function EnhancedIndiaExplorer() {
-  const [currentChapter, setCurrentChapter] = useState(1)
+export function EnhancedIndiaExplorer({ onBackToChapters }: EnhancedIndiaExplorerProps) {
   const [currentTopicIndex, setCurrentTopicIndex] = useState(0)
   const [isAutoPlay, setIsAutoPlay] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState("all")
   const [isMuted, setIsMuted] = useState(false)
   const [showChapterText, setShowChapterText] = useState(false)
 
-  // Get topics based on current chapter
-  const allTopics = useMemo(() => {
-    return currentChapter === 1 ? indiaGeographyTopics : indiaPhysicalFeatures
-  }, [currentChapter])
-
-  const currentTopic = useMemo(() => allTopics[currentTopicIndex], [allTopics, currentTopicIndex])
+  const currentTopic = useMemo(() => indiaGeographyTopics[currentTopicIndex], [currentTopicIndex])
   const { speak, speakSequence, stop, isSpeaking, isSupported } = useSpeechSynthesis()
-
-  // Reset topic index when chapter changes
-  const handleChapterChange = (chapter: number) => {
-    setCurrentChapter(chapter)
-    setCurrentTopicIndex(0)
-    setIsAutoPlay(false)
-    stop()
-  }
 
   // Auto-play functionality with narration
   useEffect(() => {
@@ -61,14 +49,14 @@ export function EnhancedIndiaExplorer() {
       }
       
       interval = setInterval(() => {
-        setCurrentTopicIndex((prev) => (prev + 1) % allTopics.length)
+        setCurrentTopicIndex((prev) => (prev + 1) % indiaGeographyTopics.length)
       }, 12000) // 12 seconds per topic for complete narration
     } else {
       // Stop any ongoing narration when auto-play stops
       stop()
     }
     return () => clearInterval(interval)
-  }, [isAutoPlay, currentTopic.narration, isMuted, isSupported, speakSequence, stop, allTopics.length])
+  }, [isAutoPlay, currentTopic.narration, isMuted, isSupported, speakSequence, stop])
 
   // Start narration when topic changes (for manual navigation)
   useEffect(() => {
@@ -78,29 +66,24 @@ export function EnhancedIndiaExplorer() {
     }
   }, [currentTopicIndex, currentTopic.narration, isAutoPlay, isMuted, isSupported, speakSequence])
 
-  // Reset category when chapter changes
-  useEffect(() => {
-    setSelectedCategory("all")
-  }, [currentChapter])
-
   // Filter topics by category
   const filteredTopics = useMemo(() => {
-    if (selectedCategory === "all") return allTopics
-    return allTopics.filter((topic) => topic.category.toLowerCase() === selectedCategory.toLowerCase())
+    if (selectedCategory === "all") return indiaGeographyTopics
+    return indiaGeographyTopics.filter((topic) => topic.category.toLowerCase() === selectedCategory.toLowerCase())
   }, [selectedCategory])
 
   // Get unique categories
   const categories = useMemo(() => {
-    const cats = Array.from(new Set(allTopics.map((t) => t.category)))
+    const cats = Array.from(new Set(indiaGeographyTopics.map((t) => t.category)))
     return ["all", ...cats]
-  }, [allTopics])
+  }, [])
 
   const handleNext = () => {
-    setCurrentTopicIndex((prev) => (prev + 1) % allTopics.length)
+    setCurrentTopicIndex((prev) => (prev + 1) % indiaGeographyTopics.length)
   }
 
   const handlePrevious = () => {
-    setCurrentTopicIndex((prev) => (prev - 1 + allTopics.length) % allTopics.length)
+    setCurrentTopicIndex((prev) => (prev - 1 + indiaGeographyTopics.length) % indiaGeographyTopics.length)
   }
 
   const handleTopicSelect = (index: number) => {
@@ -134,21 +117,33 @@ export function EnhancedIndiaExplorer() {
       >
         <div className="max-w-7xl mx-auto">
           <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
-                {currentChapter === 1 ? "India: Size and Location" : "Physical Features of India"}
-              </h1>
-              <p className="text-gray-400 mt-1">Interactive Geography Explorer - Chapter {currentChapter}</p>
-              {!isSupported && (
-                <p className="text-yellow-400 text-xs mt-1">⚠️ Speech synthesis not supported in this browser</p>
+            <div className="flex items-center gap-4">
+              {onBackToChapters && (
+                <Button
+                  onClick={onBackToChapters}
+                  variant="ghost"
+                  size="sm"
+                  className="text-gray-400 hover:text-white"
+                >
+                  <Home className="w-4 h-4 mr-2" />
+                  Chapters
+                </Button>
               )}
+              <div>
+                <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
+                  India: Size and Location
+                </h1>
+                <p className="text-gray-400 mt-1">Interactive Geography Explorer - Chapter 1</p>
+                {!isSupported && (
+                  <p className="text-yellow-400 text-xs mt-1">⚠️ Speech synthesis not supported in this browser</p>
+                )}
+              </div>
             </div>
             
-            {/* Chapter Selector & Topic Progress */}
+            {/* Topic Progress */}
             <div className="flex items-center gap-4">
-              <ChapterSelector currentChapter={currentChapter} onChapterChange={handleChapterChange} />
               <Badge variant="outline" className="border-blue-500/50 text-blue-400">
-                Topic {currentTopicIndex + 1} of {allTopics.length}
+                Topic {currentTopicIndex + 1} of {indiaGeographyTopics.length}
               </Badge>
               <Button
                 onClick={() => setShowChapterText(!showChapterText)}
@@ -203,7 +198,7 @@ export function EnhancedIndiaExplorer() {
           <div className="flex-1 overflow-y-auto p-4">
             <div className="space-y-2">
               {filteredTopics.map((topic, idx) => {
-                const actualIndex = allTopics.findIndex((t) => t.id === topic.id)
+                const actualIndex = indiaGeographyTopics.findIndex((t) => t.id === topic.id)
                 return (
                   <Button
                     key={topic.id}
@@ -256,12 +251,12 @@ export function EnhancedIndiaExplorer() {
             {/* Progress Indicator */}
             <div className="mt-4 text-center">
               <div className="text-sm text-gray-400 mb-2">
-                Topic {currentTopicIndex + 1} of {allTopics.length}
+                Topic {currentTopicIndex + 1} of {indiaGeographyTopics.length}
               </div>
               <div className="w-full bg-gray-700 rounded-full h-2">
                 <div 
                   className="bg-blue-500 h-2 rounded-full transition-all duration-300"
-                  style={{ width: `${((currentTopicIndex + 1) / allTopics.length) * 100}%` }}
+                  style={{ width: `${((currentTopicIndex + 1) / indiaGeographyTopics.length) * 100}%` }}
                 ></div>
               </div>
             </div>
