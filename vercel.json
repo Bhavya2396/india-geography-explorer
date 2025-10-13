@@ -1,0 +1,11 @@
+{
+  "name": "india-geography-explorer",
+  "buildCommand": "pnpm build",
+  "devCommand": "pnpm dev",
+  "installCommand": "pnpm install",
+  "framework": "nextjs",
+  "git": {
+    "deploymentEnabled": true
+  }
+}
+
